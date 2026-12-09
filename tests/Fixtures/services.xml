@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <defaults autowire="true" public="true">
+            <!-- For the services of this file: a class that asks for the interface gets this plugin's provider. -->
+            <bind key="Newsman\Sdk\ClientProviderInterface" type="service" id="my_plugin.newsman"/>
+        </defaults>
+
+        <!-- public="true" only so the tests can fetch it: a service with a parent takes nothing from <defaults>. -->
+        <service id="my_plugin.newsman" parent="newsman.shopware.client_provider" public="true">
+            <argument key="$configDomain">MyPlugin.config</argument>
+            <argument key="$userAgentSuffix">my-plugin/1.2.0</argument>
+        </service>
+
+        <service id="Newsman\Bridge\Shopware\Tests\PluginService"/>
+    </services>
+</container>

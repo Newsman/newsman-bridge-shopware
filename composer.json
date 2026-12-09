@@ -1,0 +1,62 @@
+{
+    "name": "newsman/newsman-bridge-shopware",
+    "description": "Use the NewsMAN PHP SDK inside a Shopware 6 plugin: the API client from the plugin configuration, per sales channel, and the shop's mail sent through NewsMAN",
+    "type": "library",
+    "keywords": ["newsman", "shopware", "email", "newsletter", "sms", "transactional"],
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "newsman/newsman-sdk-php": "^1.0",
+        "newsman/newsman-bridge-symfony-mailer": "^1.0",
+        "shopware/core": "~6.7.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Newsman\\Bridge\\Shopware\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Newsman\\Bridge\\Shopware\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-sdk-php.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-bridge-symfony-mailer.git",
+            "no-api": true
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/runtime": false,
+            "php-http/discovery": false
+        }
+    }
+}
