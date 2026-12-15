@@ -33,18 +33,6 @@
             "@test"
         ]
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/Newsman/newsman-sdk-php.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/Newsman/newsman-bridge-symfony-mailer.git",
-            "no-api": true
-        }
-    ],
     "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {

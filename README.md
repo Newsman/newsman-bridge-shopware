@@ -181,7 +181,3 @@ composer update
 composer check        # the coding standard, then the tests
 composer cs:fix       # applies the coding standard
 ```
-
-Until the packages are published, `composer.json` takes `newsman/newsman-sdk-php` and the other NewsMAN packages this one needs
-from their Git repositories (`repositories`, type `vcs`); these entries go away once the
-packages are on Packagist.
